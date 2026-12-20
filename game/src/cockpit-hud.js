@@ -158,8 +158,13 @@ function drawMissionBanner(ctx, state, w) {
                              : 'LAND AT ' + obj.strip.name.toUpperCase()), 38, 140);
     ctx.font = '700 18px Georgia, serif';
     ctx.fillStyle = '#ffd98a';
-    ctx.fillText((obj.valley ? obj.valley.note : 'Slow, centred, wings level on the strip')
-                 + '   ·   ' + dist + ' M   ·   ' + arrow, 38, 163);
+    // The two moments a first pilot stalls: still on the strip, and final.
+    const guidance = state.plane.onGround
+      ? 'SHIFT for throttle, then W to lift off'
+      : obj.strip && dist < 1800
+        ? 'FINAL — 65-75 KT, sink under 3 m/s, wings level'
+        : obj.valley ? obj.valley.note : 'Slow, centred, wings level on the strip';
+    ctx.fillText(guidance + '   ·   ' + dist + ' M   ·   ' + arrow, 38, 163);
   }
 
   // Storm clock, top centre-right.

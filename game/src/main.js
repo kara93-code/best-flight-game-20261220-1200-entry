@@ -567,7 +567,7 @@ function poseForShot(name) {
   } else if (name === 'landing') {
     state.camera = 'cockpit';
     Object.assign(state.plane, {
-      x: -292, y: 17260, alt: 668, heading: 0.07, speed: 33, pitch: -0.045,
+      x: -292, y: 17260, alt: 668, heading: 0.07, speed: 35, pitch: -0.045,
       bank: 0.03, throttle: 0.24, vspeed: -2.1, onGround: false, fuel: 38, icing: 0, damage: 11,
     });
     state.elapsed = 468; state.served = 4;

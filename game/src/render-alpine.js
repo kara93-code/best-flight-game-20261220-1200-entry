@@ -350,11 +350,11 @@ function drawItems(ctx, state, cam, w, h) {
       ctx.moveTo(pt.x - s, pt.y); ctx.lineTo(pt.x + s, pt.y);
       ctx.moveTo(pt.x, pt.y - s * 0.5); ctx.lineTo(pt.x, pt.y + s * 0.5);
       ctx.stroke();
-      ctx.font = '700 16px Georgia, serif'; ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(30,24,18,0.75)';
-      ctx.fillRect(pt.x - 62, pt.y - s - 30, 124, 24);
-      ctx.fillStyle = '#ffe9bd';
-      ctx.fillText('LANDS ' + Math.round(miss) + ' M OFF', pt.x, pt.y - s - 13);
+      ctx.font = '700 19px Georgia, serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(30,24,18,0.82)';
+      ctx.beginPath(); ctx.roundRect(pt.x - 104, pt.y - s - 36, 208, 29, 8); ctx.fill();
+      ctx.fillStyle = miss <= 150 ? '#7ee787' : '#ffe9bd';
+      ctx.fillText('SPACE: LANDS ' + Math.round(miss) + ' M OFF', pt.x, pt.y - s - 15);
     }
   }
 }
