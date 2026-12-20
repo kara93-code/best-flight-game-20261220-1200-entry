@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CINDER POST — 6 Valleys, One Dawn Airmail</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #101623; height: 100%; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; font-family: Georgia, 'Times New Roman', serif; }
+  #stage { position: relative; width: min(100vw, 177.78vh); aspect-ratio: 16 / 9; }
+  canvas#sky { width: 100%; height: 100%; display: block; background: #f7c489; cursor: crosshair; }
+  #hint { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; color: rgba(255,244,220,.0);
+          font-size: 13px; letter-spacing: .04em; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="sky" width="1280" height="720"></canvas>
+  <div id="hint">W/S pitch · A/D bank · Shift/Ctrl throttle · Space drop · C camera · mouse look</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
