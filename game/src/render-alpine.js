@@ -320,22 +320,33 @@ function drawItems(ctx, state, cam, w, h) {
       ctx.fillStyle = '#fff6d8';
       ctx.beginPath(); ctx.arc(pt.x, pt.y, s * 0.34, 0, Math.PI * 2); ctx.fill();
     } else {
-      // Canopy, lines, crate.
+      // Canopy, lines, crate. A crate falling behind the instrument panel
+      // stays visible at the panel's top edge, marked as below it.
+      const belowPanel = pt.y > h - 168;
+      const cy = belowPanel ? h - 168 : pt.y;
       ctx.beginPath();
-      ctx.arc(pt.x, pt.y - s * 1.15, s * 1.25, Math.PI, 0);
+      ctx.arc(pt.x, cy - s * 1.15, s * 1.25, Math.PI, 0);
       ctx.closePath(); ctx.fillStyle = '#d64530'; ctx.fill();
       ctx.beginPath();
-      ctx.arc(pt.x, pt.y - s * 1.15, s * 0.62, Math.PI, 0);
+      ctx.arc(pt.x, cy - s * 1.15, s * 0.62, Math.PI, 0);
       ctx.closePath(); ctx.fillStyle = '#f3e3c2'; ctx.fill();
       ctx.strokeStyle = 'rgba(40,30,22,0.8)'; ctx.lineWidth = 1.6;
       for (const side of [-1, 0, 1]) {
         ctx.beginPath();
-        ctx.moveTo(pt.x + side * s * 1.1, pt.y - s * 1.12);
-        ctx.lineTo(pt.x, pt.y - s * 0.18); ctx.stroke();
+        ctx.moveTo(pt.x + side * s * 1.1, cy - s * 1.12);
+        ctx.lineTo(pt.x, cy - s * 0.18); ctx.stroke();
       }
       ctx.fillStyle = '#8a5a34';
-      ctx.fillRect(pt.x - s * 0.42, pt.y - s * 0.2, s * 0.84, s * 0.72);
-      ctx.strokeStyle = '#5e3c20'; ctx.strokeRect(pt.x - s * 0.42, pt.y - s * 0.2, s * 0.84, s * 0.72);
+      ctx.fillRect(pt.x - s * 0.42, cy - s * 0.2, s * 0.84, s * 0.72);
+      ctx.strokeStyle = '#5e3c20'; ctx.strokeRect(pt.x - s * 0.42, cy - s * 0.2, s * 0.84, s * 0.72);
+      if (belowPanel) {
+        ctx.fillStyle = '#ffd98a';
+        ctx.beginPath();
+        ctx.moveTo(pt.x - 8, cy + s * 0.62);
+        ctx.lineTo(pt.x + 8, cy + s * 0.62);
+        ctx.lineTo(pt.x, cy + s * 0.62 + 11);
+        ctx.closePath(); ctx.fill();
+      }
     }
   }
   // Aiming mark: where a crate released now would land.
@@ -350,11 +361,11 @@ function drawItems(ctx, state, cam, w, h) {
       ctx.moveTo(pt.x - s, pt.y); ctx.lineTo(pt.x + s, pt.y);
       ctx.moveTo(pt.x, pt.y - s * 0.5); ctx.lineTo(pt.x, pt.y + s * 0.5);
       ctx.stroke();
-      ctx.font = '700 19px Georgia, serif'; ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(30,24,18,0.82)';
-      ctx.beginPath(); ctx.roundRect(pt.x - 104, pt.y - s - 36, 208, 29, 8); ctx.fill();
-      ctx.fillStyle = miss <= 150 ? '#7ee787' : '#ffe9bd';
-      ctx.fillText('SPACE: LANDS ' + Math.round(miss) + ' M OFF', pt.x, pt.y - s - 15);
+      ctx.font = '700 16px Georgia, serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(30,24,18,0.75)';
+      ctx.fillRect(pt.x - 62, pt.y - s - 30, 124, 24);
+      ctx.fillStyle = '#ffe9bd';
+      ctx.fillText('LANDS ' + Math.round(miss) + ' M OFF', pt.x, pt.y - s - 13);
     }
   }
 }
